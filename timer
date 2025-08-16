@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cronômetro</title>
+  <style>
+   body{
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+background-color  : e;
+color: #f70000;
+font-family: Monospace;
+font-size: 3em;
+}  
+
+ #tempo {
+      font-size: 48px;
+      margin-bottom: 20px;
+      border:2px solid #00ff99;
+  padding: 20px 40px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #00ff99;
+    }
+    button {
+      font-size: 18px;
+      margin: 5px;
+      border: none;
+      background: none;
+      color: #00ff99;
+    }
+button:hover{
+  color: white;
+
+}
+  </style>
+</head>
+<body>
+<p>não sei se era isso que queria mais, denada. (exclua o "p" do body para ficar melhor 😉 )</p>
+  <div id="tempo">00:00:00</div>
+  <button onclick="iniciar()">Iniciar</button>
+  <button onclick="pausar()">Pausar</button>
+  <button onclick="resetar()">Resetar</button>
+
+  <script>
+    let segundos = 0;
+    let cronometro = null;
+
+    function atualizarTempo() {
+      let hrs = Math.floor(segundos / 3600);
+      let mins = Math.floor((segundos % 3600) / 60);
+      let secs = segundos % 60;
+
+      document.getElementById("tempo").textContent =
+        `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function iniciar() {
+      if (cronometro) return; // evita múltiplos intervalos
+      cronometro = setInterval(() => {
+        segundos++;
+        atualizarTempo();
+      }, 1000);
+    }
+
+    function pausar() {
+      clearInterval(cronometro);
+      cronometro = null;
+    }
+
+    function resetar() {
+      pausar();
+      segundos = 0;
+      atualizarTempo();
+    }
+  </script>
+
+</body>
+</html>
