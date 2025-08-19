@@ -9,7 +9,7 @@ display: flex;
 justify-content: center;
 align-items: center;
 height: 100vh;
-background-color  : e;
+background-color:#1e1e1e;
 color: #f70000;
 font-family: Monospace;
 font-size: 3em;
@@ -37,7 +37,7 @@ button:hover{
   </style>
 </head>
 <body>
-<p>não sei se era isso que queria mais, denada. (exclua o "p" do body para ficar melhor 😉 )</p>
+
   <div id="tempo">00:00:00</div>
   <button onclick="iniciar()">Iniciar</button>
   <button onclick="pausar()">Pausar</button>
@@ -78,3 +78,4 @@ button:hover{
 
 </body>
 </html>
+
